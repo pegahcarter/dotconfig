@@ -1,0 +1,2 @@
+# ~/dotconfig holds published copies of this config. mise must not load them as a project config.
+ignored_config_paths = ["~/dotconfig"]
