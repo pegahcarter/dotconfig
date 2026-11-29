@@ -1,0 +1,14 @@
+akamud.vscode-theme-onedark@2.3.0
+akamud.vscode-theme-onelight@2.3.0
+donjayamanne.githistory@0.6.20
+jebbs.plantuml@2.18.1
+mhutchie.git-graph@1.30.0
+ms-vscode.atom-keybindings@3.3.0
+tintinweb.graphviz-interactive-preview@0.3.5
+tintinweb.solidity-visual-auditor@0.2.0
+tintinweb.vscode-ethover@0.0.8
+tintinweb.vscode-inline-bookmarks@0.1.0
+tintinweb.vscode-solidity-flattener@0.0.11
+tintinweb.vscode-solidity-language@0.0.7
+typescriptteam.native-preview@1.0.2
+waderyan.gitblame@14.0.0
