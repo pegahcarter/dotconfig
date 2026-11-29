@@ -8,3 +8,6 @@ pnpm = "11.28.13"
 ripgrep = "15.2.0"
 sd = "1.1.0"
 uv = "0.13.10"
+
+[shell_alias]
+ls = "gnuls --color=auto"
