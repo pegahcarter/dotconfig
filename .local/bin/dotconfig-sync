@@ -6,7 +6,11 @@ set -euo pipefail
 FILES=(
   .bashrc .bash_aliases .gitconfig .claude/CLAUDE.md
   .config/mise/config.toml .config/mise/mise.lock
+  '.config/Code - Insiders/User/settings.json'
 )
+# Generated from the editor, so it exists only in the repository.
+EXTENSIONS='.config/Code - Insiders/User/extensions.txt'
+PUBLISH=("${FILES[@]}" "$EXTENSIONS")
 repo=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
 
 fail() {
@@ -30,14 +34,18 @@ for f in "${FILES[@]}"; do
   [[ -f $HOME/$f ]] || fail "missing ~/$f"
   install -D -m 644 "$HOME/$f" "$staging/$f"
 done
-(cd "$staging" && "$repo/.local/bin/scan-sensitive" "${FILES[@]}") >&2 ||
+mkdir -p "$(dirname "$staging/$EXTENSIONS")"
+# An empty list is treated as a failed listing, so it cannot erase the published one.
+code-insiders --list-extensions --show-versions > "$staging/$EXTENSIONS" && [[ -s $staging/$EXTENSIONS ]] ||
+  fail "could not list VS Code extensions"
+(cd "$staging" && "$repo/.local/bin/scan-sensitive" "${PUBLISH[@]}") >&2 ||
   fail "possible secret or personal detail, nothing committed (journalctl --user -u dotconfig-sync)"
 
-for f in "${FILES[@]}"; do install -D -m 644 "$staging/$f" "$f"; done
-git add -- "${FILES[@]}"
-if ! git diff --cached --quiet -- "${FILES[@]}"; then
-  changed=$(git diff --cached --name-only -- "${FILES[@]}" | paste -sd ' ')
-  git commit -q -m "chore(sync): update $changed" -- "${FILES[@]}"
+for f in "${PUBLISH[@]}"; do install -D -m 644 "$staging/$f" "$f"; done
+git add -- "${PUBLISH[@]}"
+if ! git diff --cached --quiet -- "${PUBLISH[@]}"; then
+  changed=$(git diff --cached --name-only -- "${PUBLISH[@]}" | paste -sd ' ')
+  git commit -q -m "chore(sync): update $changed" -- "${PUBLISH[@]}"
 fi
 
 # Pushes every unpushed commit on main. A rejected push is left for a manual pull, because

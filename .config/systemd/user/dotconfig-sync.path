@@ -8,6 +8,9 @@ PathChanged=%h/.gitconfig
 PathChanged=%h/.claude/CLAUDE.md
 PathChanged=%h/.config/mise/config.toml
 PathChanged=%h/.config/mise/mise.lock
+PathChanged=%h/.config/Code - Insiders/User/settings.json
+# Rewritten when an extension is installed, removed or updated.
+PathChanged=%h/.vscode-insiders/extensions/extensions.json
 
 [Install]
 WantedBy=default.target
