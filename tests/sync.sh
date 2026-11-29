@@ -1,23 +1,13 @@
 #!/usr/bin/env bash
 # Tests scan-sensitive and dotconfig-sync from this checkout, using a throwaway HOME and a
 # local bare remote. Home files are seeded from the repository copies; nothing is pushed.
-set -uo pipefail
+. "$(dirname "$(readlink -f "$0")")/lib.bash"
 
-src=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
-# The binary itself: a mise shim cannot resolve its tool under the throwaway HOME.
-rg_bin=$(mise which rg 2> /dev/null || command -v rg) || { echo "rg is required" >&2; exit 2; }
 eval "$(sed -n '/^FILES=(/,/^)/p' "$src/.local/bin/dotconfig-sync")"
 eval "$(grep '^EXTENSIONS=' "$src/.local/bin/dotconfig-sync")"
 
-T=$(mktemp -d "${TMPDIR:-/tmp}/dotsync.XXXXXX")
-trap 'rm -rf "$T"' EXIT
-mkdir -p "$T/stub" "$T/broken" "$T/home" "$T/repo"
+mkdir -p "$T/broken" "$T/home" "$T/repo"
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
-
-pass=0
-bad=0
-check() { if eval "$2"; then echo "ok   $1"; pass=$((pass + 1)); else echo "FAIL $1"; bad=$((bad + 1)); fi; }
-stub() { printf '#!/bin/sh\n%s\n' "$2" > "$1"; chmod +x "$1"; }
 
 stub "$T/stub/notify-send" "echo \"\$@\" >> '$T/notified'"
 stub "$T/stub/code-insiders" "cat '$T/extensions'; exit \"\$(cat '$T/ext_rc')\""
@@ -143,5 +133,4 @@ check "failed extension listing: refused" "[ $rc -ne 0 ] && [ $(head_) = $a ]"
 
 check "no staging copy left behind" "! compgen -G '$T/repo/.git/staging.*' > /dev/null"
 
-echo "passed=$pass failed=$bad"
-[ $bad -eq 0 ]
+finish
