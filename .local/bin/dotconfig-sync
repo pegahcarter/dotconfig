@@ -5,7 +5,7 @@ set -euo pipefail
 
 FILES=(
   .bashrc .bash_aliases .gitconfig .claude/CLAUDE.md
-  .config/mise/config.toml .config/mise/mise.lock
+  .config/mise/config.toml .config/mise/miserc.toml .config/mise/mise.lock
   '.config/Code - Insiders/User/settings.json'
 )
 # Generated from the editor, so it exists only in the repository.
@@ -28,7 +28,8 @@ flock 9
 [[ $(git config user.email) == *@users.noreply.github.com ]] || fail "set user.email in $repo to your GitHub noreply address"
 
 # Scan a private copy and publish that same copy, so a later edit cannot skip the scan.
-staging=$(mktemp -d)
+# The copy stays inside the repository, which the mise config tells mise to ignore.
+staging=$(mktemp -d "$repo/.git/staging.XXXXXX")
 trap 'rm -rf "$staging"' EXIT
 for f in "${FILES[@]}"; do
   [[ -f $HOME/$f ]] || fail "missing ~/$f"

@@ -7,6 +7,7 @@ PathChanged=%h/.bash_aliases
 PathChanged=%h/.gitconfig
 PathChanged=%h/.claude/CLAUDE.md
 PathChanged=%h/.config/mise/config.toml
+PathChanged=%h/.config/mise/miserc.toml
 PathChanged=%h/.config/mise/mise.lock
 PathChanged=%h/.config/Code - Insiders/User/settings.json
 # Rewritten when an extension is installed, removed or updated.
