@@ -17,6 +17,7 @@ Shell, Git, [mise](https://mise.jdx.dev), VS Code and coding agent configuration
 | `.local/bin/dotconfig-sync` | Copies the synced files into this repo, commits and pushes |
 | `.local/bin/scan-sensitive` | Refuses files that look like they hold secrets or personal details |
 | `.config/systemd/user/dotconfig-sync.*` | Runs the sync on file changes and every 15 minutes |
+| `tests/sync.sh` | Tests for `dotconfig-sync` and `scan-sensitive`; not copied to the home directory |
 
 ## How the sync behaves
 
@@ -26,7 +27,7 @@ Shell, Git, [mise](https://mise.jdx.dev), VS Code and coding agent configuration
 - If the scan matches, nothing is committed and a desktop notification appears. The scan is a pattern list and cannot recognise every secret.
 - Personal Git settings belong in `~/.gitconfig.local`, which is not synced.
 - It pushes all unpushed commits on `main`. If GitHub has commits this machine lacks, the push fails until you run `git pull --rebase`.
-- Changes to the scripts, units, the `AGENTS.md` symlink and this README are committed by hand.
+- Changes to the scripts, units, tests, the `AGENTS.md` symlink and this README are committed by hand.
 
 ## Set up on a machine
 
@@ -86,6 +87,14 @@ Start the sync:
 
 ```bash
 systemctl --user link ~/dotconfig/.config/systemd/user/dotconfig-sync.service && systemctl --user enable --now ~/dotconfig/.config/systemd/user/dotconfig-sync.{path,timer}
+```
+
+## Run the tests
+
+Run these after changing either script. They use a temporary home directory and a local remote, so nothing is published. They need bash, git and `rg`.
+
+```bash
+~/dotconfig/tests/sync.sh
 ```
 
 ## Check on it
