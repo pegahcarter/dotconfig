@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Copy the synced home files into this repository, then commit and push what changed.
+# One-way: the live files are the source of truth and nothing is written to $HOME.
+set -euo pipefail
+
+FILES=(.bashrc .config/mise/config.toml .config/mise/mise.lock)
+repo=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
+
+fail() {
+  echo "dotconfig-sync: $1" >&2
+  notify-send --urgency=critical 'dotconfig sync failed' "$1" 2> /dev/null || true
+  exit 1
+}
+
+cd "$repo"
+exec 9> .git/dotconfig-sync.lock
+flock 9
+
+[[ $(git symbolic-ref --short HEAD 2> /dev/null) == main ]] || fail "$repo is not on main"
+# The repository is public, so commits must not carry a personal address.
+[[ $(git config user.email) == *@users.noreply.github.com ]] || fail "set user.email in $repo to your GitHub noreply address"
+
+# Scan a private copy and publish that same copy, so a later edit cannot skip the scan.
+staging=$(mktemp -d)
+trap 'rm -rf "$staging"' EXIT
+for f in "${FILES[@]}"; do
+  [[ -f $HOME/$f ]] || fail "missing ~/$f"
+  install -D -m 644 "$HOME/$f" "$staging/$f"
+done
+(cd "$staging" && "$repo/.local/bin/scan-sensitive" "${FILES[@]}") >&2 ||
+  fail "possible secret or personal detail, nothing committed (journalctl --user -u dotconfig-sync)"
+
+for f in "${FILES[@]}"; do install -D -m 644 "$staging/$f" "$f"; done
+git add -- "${FILES[@]}"
+if ! git diff --cached --quiet -- "${FILES[@]}"; then
+  changed=$(git diff --cached --name-only -- "${FILES[@]}" | paste -sd ' ')
+  git commit -q -m "chore(sync): update $changed" -- "${FILES[@]}"
+fi
+
+# Pushes every unpushed commit on main. A rejected push is left for a manual pull, because
+# pulled commits could change the scripts this service runs.
+if [[ -n $(git rev-list origin/main..main) ]]; then
+  git push -q origin main || fail "push failed; if GitHub has new commits, run: git -C $repo pull --rebase"
+fi

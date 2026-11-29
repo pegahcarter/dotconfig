@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Exit 0 only when every FILE is clear to publish: 1 on a match, 2 if the scan cannot run.
+# Prints file and line number only, so a matched secret never reaches a log.
+# A pattern list cannot recognise every secret.
+set -euo pipefail
+
+(( $# )) || { echo "usage: scan-sensitive FILE..." >&2; exit 2; }
+command -v rg > /dev/null || { echo "scan-sensitive: rg not found on PATH" >&2; exit 2; }
+
+PATTERNS=(
+  # email addresses and absolute home paths
+  '@[a-z0-9-]+\.(com|io|org|net|dev)' '/home/' '/Users/'
+  # assignments to credential-named keys
+  '(token|secret|passw(or)?d|private[_-]?key|api[_-]?key|access[_-]?key|mnemonic)([_-][a-z0-9_]*)?["'\'']?\s*[:=]'
+  'password'
+  # known token formats and key blocks
+  'ghp_' 'gho_' 'github_pat_' 'sk-[a-z0-9]' 'npm_[a-z0-9]{36}' 'AKIA[0-9A-Z]{16}' 'BEGIN [A-Z ]*PRIVATE KEY'
+  # URLs carrying a password or an RPC provider key
+  '://[^/\s:"'\'']+:[^/\s@"'\'']+@' '://[^\s"'\'']+/v[23]/[a-z0-9_-]{16,}'
+)
+args=()
+for p in "${PATTERNS[@]}"; do args+=(-e "$p"); done
+
+status=0
+matches=$(rg --no-config --text --with-filename --line-number --ignore-case "${args[@]}" -- "$@") || status=$?
+case $status in
+  1) exit 0 ;;
+  0) cut -d: -f1,2 <<< "$matches"; exit 1 ;;
+  *) exit 2 ;;
+esac

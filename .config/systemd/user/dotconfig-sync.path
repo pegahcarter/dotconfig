@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch synced dotfiles for changes
+
+[Path]
+PathChanged=%h/.bashrc
+PathChanged=%h/.config/mise/config.toml
+PathChanged=%h/.config/mise/mise.lock
+
+[Install]
+WantedBy=default.target
