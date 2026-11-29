@@ -21,10 +21,25 @@ PATTERNS=(
 args=()
 for p in "${PATTERNS[@]}"; do args+=(-e "$p"); done
 
+# A canary that must match is scanned in the same run. A launcher that fails before rg starts
+# can exit 1, which is also rg's "no matches", so a clean result needs proof that rg read input.
+canary=$(mktemp)
+trap 'rm -f "$canary"' EXIT
+echo password > "$canary"
+
 status=0
-matches=$(rg --no-config --text --with-filename --line-number --ignore-case "${args[@]}" -- "$@") || status=$?
-case $status in
-  1) exit 0 ;;
-  0) cut -d: -f1,2 <<< "$matches"; exit 1 ;;
-  *) exit 2 ;;
-esac
+matches=$(rg --no-config --text --with-filename --line-number --ignore-case "${args[@]}" -- "$canary" "$@") || status=$?
+(( status == 0 )) || { echo "scan-sensitive: rg did not complete (exit $status)" >&2; exit 2; }
+
+ran=0
+found=0
+while IFS= read -r match; do
+  if [[ $match == "$canary:"* ]]; then
+    ran=1
+  else
+    found=1
+    cut -d: -f1,2 <<< "$match"
+  fi
+done <<< "$matches"
+(( ran )) || { echo "scan-sensitive: rg did not report the canary" >&2; exit 2; }
+exit "$found"
