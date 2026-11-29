@@ -13,3 +13,6 @@ uv = "0.13.10"
 "~/.bashrc" = { mode = "track" }
 "~/.config/mise/config.toml" = { mode = "track" }
 "~/.config/mise/mise.lock" = { mode = "track" }
+
+[bootstrap.services.mise-history]
+builtin = "history-watch"
