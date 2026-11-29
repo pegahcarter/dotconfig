@@ -16,3 +16,4 @@ uv = "0.13.10"
 
 [bootstrap.services.mise-history]
 builtin = "history-watch"
+# sync test
