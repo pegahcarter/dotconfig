@@ -3,7 +3,10 @@
 # One-way: the live files are the source of truth and nothing is written to $HOME.
 set -euo pipefail
 
-FILES=(.bashrc .config/mise/config.toml .config/mise/mise.lock)
+FILES=(
+  .bashrc .bash_aliases .gitconfig .claude/CLAUDE.md
+  .config/mise/config.toml .config/mise/mise.lock
+)
 repo=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
 
 fail() {

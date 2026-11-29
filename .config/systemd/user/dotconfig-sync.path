@@ -3,6 +3,9 @@ Description=Watch synced dotfiles for changes
 
 [Path]
 PathChanged=%h/.bashrc
+PathChanged=%h/.bash_aliases
+PathChanged=%h/.gitconfig
+PathChanged=%h/.claude/CLAUDE.md
 PathChanged=%h/.config/mise/config.toml
 PathChanged=%h/.config/mise/mise.lock
 
