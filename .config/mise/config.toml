@@ -1,5 +1,6 @@
 [tools]
 codex = "0.172.0"
+"conda:postgresql" = "16.16"
 fd = "10.5.2"
 foundry = "1.8.1"
 gh = "2.106.0"
