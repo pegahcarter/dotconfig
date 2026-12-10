@@ -8,7 +8,9 @@ Shell, Git, [mise](https://mise.jdx.dev), VS Code and coding agent configuration
 | `.bash_aliases` | Shell aliases |
 | `.gitconfig` | GitHub login through `gh`, and an include of `~/.gitconfig.local` |
 | `.claude/CLAUDE.md` | Global instructions for Claude Code |
+| `.claude/settings.json` | Claude Code settings: no commit or PR attribution, denied commands that list environment variables, `gh` outside the sandbox, and the auto mode description of this setup |
 | `.codex/AGENTS.md` | Symlink to `.claude/CLAUDE.md`, so Codex reads the same instructions |
+| `.codex/rules/default.rules` | Codex rules that forbid commands listing environment variables |
 | `.config/mise/config.toml` | Global tools pinned to exact versions, and `ls` as an alias for GNU `ls` |
 | `.config/mise/miserc.toml` | Stops mise loading the copies in `~/dotconfig` as a project config |
 | `.config/mise/mise.lock` | Download URLs and checksums for linux-x64 |
@@ -40,7 +42,7 @@ git clone https://github.com/pegahcarter/dotconfig.git ~/dotconfig
 Back up any existing files, then copy these into place:
 
 ```bash
-cd ~/dotconfig && cp -P --parents .bashrc .bash_aliases .gitconfig .claude/CLAUDE.md .codex/AGENTS.md .config/mise/config.toml .config/mise/miserc.toml .config/mise/mise.lock '.config/Code - Insiders/User/settings.json' ~/
+cd ~/dotconfig && cp -P --parents .bashrc .bash_aliases .gitconfig .claude/CLAUDE.md .claude/settings.json .codex/AGENTS.md .codex/rules/default.rules .config/mise/config.toml .config/mise/miserc.toml .config/mise/mise.lock '.config/Code - Insiders/User/settings.json' ~/
 ```
 
 Install the tools:

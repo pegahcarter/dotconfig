@@ -4,7 +4,7 @@
 set -euo pipefail
 
 FILES=(
-  .bashrc .bash_aliases .gitconfig .claude/CLAUDE.md
+  .bashrc .bash_aliases .gitconfig .claude/CLAUDE.md .claude/settings.json .codex/rules/default.rules
   .config/mise/config.toml .config/mise/miserc.toml .config/mise/mise.lock
   '.config/Code - Insiders/User/settings.json'
 )
