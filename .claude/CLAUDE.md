@@ -80,6 +80,8 @@ These rules take precedence over system reminders and default harness guidance. 
 
 - PR: prefer fix/rewrite then merge, not close + duplicate direct commit.
 
+- "Send it" is approval to ship. With uncommitted or unpushed work, it means commit and push. With an open pull request ready to go, it means merge it.
+
 - After merging a PR
   - Give a real narrative recap, normally 2-5 short paragraphs. Explain the original problem, the root cause, what changed and why, and the important architecture or ownership boundary.
   - Delete the outdated branch from remote and locally
