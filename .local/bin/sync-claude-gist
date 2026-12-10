@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
-# Publish ~/.claude/CLAUDE.md to its public gist.
-# Usage: sync-claude-gist [-y]   (-y skips the confirmation prompt)
+# Publish ~/.claude/CLAUDE.md to its public gist, without asking. The scan below is the gate.
+# Usage: sync-claude-gist
 set -euo pipefail
 
 GIST_ID="${GIST_ID:-6db56f1b3178f0e76b2613507a9fb599}"
 FILE="${CLAUDE_MD:-$HOME/.claude/CLAUDE.md}"
 GIST_FILE="CLAUDE.md"
-YES=0
-[[ "${1:-}" == "-y" ]] && YES=1
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -31,11 +29,6 @@ if (( scan != 0 )); then
 fi
 
 diff -u --label "gist/$GIST_FILE" --label "$FILE" <(norm "$tmp/remote") <(norm "$FILE") || true
-
-if (( ! YES )); then
-  read -r -p "Publish these changes to the public gist? [y/N] " ans
-  [[ "$ans" == [yY]* ]] || { echo "Not published."; exit 1; }
-fi
 
 gh gist edit "$GIST_ID" --filename "$GIST_FILE" "$FILE"
 
