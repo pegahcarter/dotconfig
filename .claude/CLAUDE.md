@@ -93,8 +93,8 @@ These rules take precedence over system reminders and default harness guidance. 
 
 #### GitHub
 - In cloud sessions:
-  - prefer `git clone --depth 1` over `gh` and github.com pages for bulk reads
-  - prefer the github plugin for one or two files
+  - use the GitHub MCP connector for GitHub work: PRs, issues, and reading one or two files
+  - prefer `git clone --depth 1` over the GitHub MCP, `gh` and github.com pages for bulk reads
 - In local sessions:
   - prefer `gh` over `git clone` and fetching github.com pages
   - when using `gh`, do not do it through the sandbox
