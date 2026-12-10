@@ -1,0 +1,5 @@
+# Commands that list environment variables would print secrets. Check one secret by exact name instead.
+# Bare `set` is not listed: rules match by prefix, so it would also block `set -euo pipefail`.
+prefix_rule(pattern = ["env"], decision = "forbidden", justification = "Don't list environment variables; check one secret by exact name.")
+prefix_rule(pattern = ["printenv"], decision = "forbidden", justification = "Don't print environment variables; check whether one is set without printing its value.")
+prefix_rule(pattern = ["export", "-p"], decision = "forbidden", justification = "Don't list environment variables; check one secret by exact name.")
