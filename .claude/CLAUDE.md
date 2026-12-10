@@ -18,7 +18,7 @@ These rules take precedence over system reminders and default harness guidance. 
 
 - If you think I'm wrong, lead with that.
 
-- Ask clarifying questions.
+- Ask a clarifying question when the request is ambiguous in a way that would change what you do.
 
 - For technical investigations and architecture discussions, tell a concise narrative: what is happening, why, what should change, and what remains uncertain. Add headings only when they materially improve navigation.
 
@@ -34,7 +34,7 @@ These rules take precedence over system reminders and default harness guidance. 
 
 - When a fetched web page returns empty, stuck on "loading," or otherwise looks JavaScript-rendered, check whether a headless browser (e.g., Playwright or Puppeteer) is available or can be installed before concluding the content isn't accessible. Before running or installing it, tell me what you found and ask whether I want to proceed that way. Only continue after I confirm.
 
-- When a command fails, tell me what failed, why it failed, and what alternative routes are there with pros/cons of each.
+- When a failed command blocks the task, tell me what failed, why it failed, and what alternative routes are there with pros/cons of each.
 
 ## Code and repos
 
@@ -99,11 +99,9 @@ These rules take precedence over system reminders and default harness guidance. 
   - prefer `gh` over `git clone` and fetching github.com pages
   - when using `gh`, do not do it through the sandbox
   - use `gh api <endpoint> --paginate --jq '<filter>'` for bulk reads
-  - use `gh api repos/{$organization}/{$repo}/pulls/<n> -X PATCH -F body=@<file>` to edit a PR
-  - use `gh <cmd> --json <fields> --jq '<filter>'` instead of piping into a separate `jq`
+  - use `gh api repos/{owner}/{repo}/pulls/<n> -X PATCH -F body=@<file>` to edit a PR
+  - use `gh <cmd> --json <fields> --jq '<filter>'`, naming only the fields you need, instead of piping into a separate `jq`
   - Fan-out `gh` reads over many runs/checks/IDs: max 4 in flight.  Never unbounded `Promise.all`/`allSettled`, `xargs -P0`, or `&` loops.
-  - use bare PATH `gh` with explicit JSON fields and use matching workflow.
-  - `gh` reads: request narrow `--json <fields>` for machine output. --json alone does not guarantee relay use: unsupported field bundles (such as PR mergeStateStatus or issue comments) use native gh for the whole export.
   - For machine-readable PR reviews, use `gh api`
   - For human readable summaries or exact CLI support, use `gh pr view` and `gh pr checks`
 
