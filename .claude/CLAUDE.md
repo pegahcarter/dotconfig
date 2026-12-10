@@ -99,7 +99,7 @@ These rules take precedence over system reminders and default harness guidance. 
   - prefer `gh` over `git clone` and fetching github.com pages
   - when using `gh`, do not do it through the sandbox
   - use `gh api <endpoint> --paginate --jq '<filter>'` for bulk reads
-  - use `gh api repos/{$organization}/{$repo}/pulls/<n> -X PATCH -F body=@<file> to edit a PR
+  - use `gh api repos/{$organization}/{$repo}/pulls/<n> -X PATCH -F body=@<file>` to edit a PR
   - use `gh <cmd> --json <fields> --jq '<filter>'` instead of piping into a separate `jq`
   - Fan-out `gh` reads over many runs/checks/IDs: max 4 in flight.  Never unbounded `Promise.all`/`allSettled`, `xargs -P0`, or `&` loops.
   - use bare PATH `gh` with explicit JSON fields and use matching workflow.
