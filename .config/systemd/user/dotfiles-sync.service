@@ -6,4 +6,4 @@ Type=oneshot
 Environment=PATH=%h/.local/share/mise/shims:/usr/bin:/bin
 # Lets a command that writes several files finish first.
 ExecStartPre=/usr/bin/sleep 5
-ExecStart=%h/dotconfig/.local/bin/dotconfig-sync
+ExecStart=%h/dotfiles/.local/bin/dotfiles-sync

@@ -5,7 +5,7 @@ src=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 # The binary itself: a mise shim cannot resolve its tool under a throwaway HOME.
 rg_bin=$(mise which rg 2> /dev/null || command -v rg) || { echo "rg is required" >&2; exit 2; }
 
-T=$(mktemp -d "${TMPDIR:-/tmp}/dotconfig.XXXXXX")
+T=$(mktemp -d "${TMPDIR:-/tmp}/dotfiles.XXXXXX")
 trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/stub"
 

@@ -14,13 +14,13 @@ PUBLISH=("${FILES[@]}" "$EXTENSIONS")
 repo=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
 
 fail() {
-  echo "dotconfig-sync: $1" >&2
-  notify-send --urgency=critical 'dotconfig sync failed' "$1" 2> /dev/null || true
+  echo "dotfiles-sync: $1" >&2
+  notify-send --urgency=critical 'dotfiles sync failed' "$1" 2> /dev/null || true
   exit 1
 }
 
 cd "$repo"
-exec 9> .git/dotconfig-sync.lock
+exec 9> .git/dotfiles-sync.lock
 flock 9
 
 [[ $(git symbolic-ref --short HEAD 2> /dev/null) == main ]] || fail "$repo is not on main"
@@ -40,7 +40,7 @@ mkdir -p "$(dirname "$staging/$EXTENSIONS")"
 code-insiders --list-extensions --show-versions > "$staging/$EXTENSIONS" && [[ -s $staging/$EXTENSIONS ]] ||
   fail "could not list VS Code extensions"
 (cd "$staging" && "$repo/.local/bin/scan-sensitive" "${PUBLISH[@]}") >&2 ||
-  fail "possible secret or personal detail, nothing committed (journalctl --user -u dotconfig-sync)"
+  fail "possible secret or personal detail, nothing committed (journalctl --user -u dotfiles-sync)"
 
 for f in "${PUBLISH[@]}"; do install -D -m 644 "$staging/$f" "$f"; done
 git add -- "${PUBLISH[@]}"

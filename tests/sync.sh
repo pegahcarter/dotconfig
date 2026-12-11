@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Tests scan-sensitive and dotconfig-sync from this checkout, using a throwaway HOME and a
+# Tests scan-sensitive and dotfiles-sync from this checkout, using a throwaway HOME and a
 # local bare remote. Home files are seeded from the repository copies; nothing is pushed.
 . "$(dirname "$(readlink -f "$0")")/lib.bash"
 
-eval "$(sed -n '/^FILES=(/,/^)/p' "$src/.local/bin/dotconfig-sync")"
-eval "$(grep '^EXTENSIONS=' "$src/.local/bin/dotconfig-sync")"
+eval "$(sed -n '/^FILES=(/,/^)/p' "$src/.local/bin/dotfiles-sync")"
+eval "$(grep '^EXTENSIONS=' "$src/.local/bin/dotfiles-sync")"
 
 mkdir -p "$T/broken" "$T/home" "$T/repo"
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
@@ -66,7 +66,7 @@ done
 scan "$T/plain"; rc=$?
 check "working rg: plain file clean" "[ $rc -eq 0 ]"
 
-# --- dotconfig-sync, run from a copy of the working tree
+# --- dotfiles-sync, run from a copy of the working tree
 (cd "$src" && git ls-files -z --cached --others --exclude-standard | xargs -0 cp -P --parents -t "$T/repo")
 (cd "$T/repo" && cp --parents "${FILES[@]}" "$T/home/" && cp "$T/extensions" "$EXTENSIONS")
 git init -q --bare -b main "$T/remote.git"
@@ -79,7 +79,7 @@ git commit -qm seed
 git remote add origin "$T/remote.git"
 git push -q -u origin main
 
-run() { env -i HOME="$T/home" PATH="$P" "$T/repo/.local/bin/dotconfig-sync" > "$T/run.out" 2>&1; }
+run() { env -i HOME="$T/home" PATH="$P" "$T/repo/.local/bin/dotfiles-sync" > "$T/run.out" 2>&1; }
 head_() { git -C "$T/repo" rev-parse HEAD; }
 remote_() { git -C "$T/remote.git" rev-parse main; }
 config="$T/home/.config/mise/config.toml"
@@ -98,7 +98,7 @@ run; rc=$?
 check "secret: fails, nothing committed" "[ $rc -ne 0 ] && [ $(head_) = $a ] && [ $(remote_) = $a ]"
 check "secret: never in repo, history or output" \
   "! grep -q FAKEVALUE .bashrc '$T/run.out' && [ -z \"\$(git log --all -S FAKEVALUE --format=%h -- .bashrc)\" ]"
-check "secret: notification sent" "grep -qs 'dotconfig sync failed' '$T/notified'"
+check "secret: notification sent" "grep -qs 'dotfiles sync failed' '$T/notified'"
 cp "$src/.bashrc" "$T/home/.bashrc"; run; rc=$?
 check "after removing secret: syncs" "[ $rc -eq 0 ] && [ $(head_) = $(remote_) ]"
 
