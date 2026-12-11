@@ -81,7 +81,7 @@ These rules take precedence over system reminders and default harness guidance. 
 - PR: prefer fix/rewrite then merge, not close + duplicate direct commit.
 
 - "Send it" is approval to proceed with the context and make the changes it implies. If I'm answering a question you asked, it confirms whatever you asked. Otherwise commit and push as needed. If no branch or PR exists for the work, create a new branch (never the default branch) and open a PR to the default branch. If the branch and PR already exist, only push. Never force-push. It does not merge.
-- "Full send" means ship it all the way: do everything "send it" does, then merge the PR, delete the leftover branch (remote and local) and any worktree or workspace, and sync the local default branch.
+- "Full send" means ship it all the way: do everything "send it" does, then merge the PR, delete the leftover branch (remote and local) and any worktree or workspace, and sync to the head: check out the default branch and pull until it matches the remote head.
 
 - After merging a PR
   - Give a real narrative recap, normally 2-5 short paragraphs. Explain the original problem, the root cause, what changed and why, and the important architecture or ownership boundary.
