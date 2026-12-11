@@ -80,7 +80,7 @@ These rules take precedence over system reminders and default harness guidance. 
 
 - PR: prefer fix/rewrite then merge, not close + duplicate direct commit.
 
-- "Send it" is approval to proceed. If I'm answering a question you asked, it confirms whatever you asked. Otherwise it means ship: with uncommitted or unpushed work, commit and push; with an open pull request ready to go, merge it.
+- "Send it" is approval to proceed. If I'm answering a question you asked, it confirms whatever you asked. Otherwise it means ship, from a remote cloud session: with uncommitted or unpushed work, commit and push. If no branch or PR exists for it, create a new branch (never the default branch) and open a PR to the default branch. If the branch and PR already exist, only push. Never force-push. With an open pull request ready to go, merge it.
 
 - After merging a PR
   - Give a real narrative recap, normally 2-5 short paragraphs. Explain the original problem, the root cause, what changed and why, and the important architecture or ownership boundary.
