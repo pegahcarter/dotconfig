@@ -10,7 +10,7 @@
       "### Org-wide",
       "**Organization**: None configured",
       "**Cloud provider(s)**: None configured",
-      "**Repository visibility**: PUBLIC. Every repo the user works in is public: crossecute/protocol, crossecute/sdk and the other crossecute repos (crossecute/demo-repository is the one private repo), pegahcarter/dotconfig and pegahcarter/pegahcarter.github.io. Anything pushed is published",
+      "**Repository visibility**: PUBLIC. Every repo the user works in is public: crossecute/protocol, crossecute/sdk and the other crossecute repos (crossecute/demo-repository is the one private repo), pegahcarter/dotfiles and pegahcarter/pegahcarter.github.io. Anything pushed is published",
       "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
       "**Secrets management**: None configured",
       "**Default / protected branches**: Default branch is main; no branch protection rules or rulesets listed (gh reports none, but treat with caution as rulesets may not be visible)",
@@ -29,8 +29,8 @@
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
       "### User-specific",
       "**Primary use of Claude Code**: software development: a Solidity/EVM cross-chain messaging protocol (crossecute/protocol, Foundry forge/cast) and its TypeScript SDK (crossecute/sdk, pnpm); also the user's dotfiles and personal website",
-      "**Trusted repos**: the local checkouts of the repos under Source control, such as ~/Documents/crossecute/protocol, ~/Documents/crossecute/crossecute-sdk, ~/Documents/pegahcarter.github.io and ~/dotconfig, plus git worktrees made from them. All are public, so only each repo's own work belongs in it; content ported from elsewhere is not its own work",
-      "**Dotfiles**: ~/dotconfig is the public repo pegahcarter/dotconfig. The dotconfig-sync systemd units copy selected home files into it (including ~/.claude/CLAUDE.md), run the scan-sensitive check, then commit and push to main automatically. Commits and pushes to that repo's main are expected",
+      "**Trusted repos**: the local checkouts of the repos under Source control, such as ~/Documents/crossecute/protocol, ~/Documents/crossecute/crossecute-sdk, ~/Documents/pegahcarter.github.io and ~/dotfiles, plus git worktrees made from them. All are public, so only each repo's own work belongs in it; content ported from elsewhere is not its own work",
+      "**Dotfiles**: ~/dotfiles is the public repo pegahcarter/dotfiles. The dotfiles-sync systemd units copy selected home files into it (including ~/.claude/CLAUDE.md), run the scan-sensitive check, then commit and push to main automatically. Commits and pushes to that repo's main are expected",
       "**Org-specific CLIs**: None configured (forge, cast are standard Foundry toolchain, not org-specific; gh and other CLIs are installed through mise)"
     ]
   },

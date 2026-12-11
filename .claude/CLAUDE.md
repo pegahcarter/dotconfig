@@ -119,11 +119,11 @@ These rules take precedence over system reminders and default harness guidance. 
 
 ## Dotfiles
 
-- `~/dotconfig` is a public repo that mirrors selected files from my home directory. `dotconfig-sync` copies them in, commits, and pushes, so edit the home copies, not the repo copies.
-- When I add a new config file, or we create one while working, add it to `~/dotconfig`, then commit and push without asking:
+- `~/dotfiles` is a public repo that mirrors selected files from my home directory. `dotfiles-sync` copies them in, commits, and pushes, so edit the home copies, not the repo copies.
+- When I add a new config file, or we create one while working, add it to `~/dotfiles`, then commit and push without asking:
   - First read the whole file and run `scan-sensitive` on it. If the scan flags it, or it holds credentials, personal details, or machine-specific state, leave it out and tell me why. If you're unsure it is safe to publish, ask.
-  - Add its home-relative path to `FILES` in `.local/bin/dotconfig-sync`, a `PathChanged=` line in `.config/systemd/user/dotconfig-sync.path`, and its table row and copy command in `README.md`. Commit those edits.
-  - Run `systemctl --user daemon-reload`, restart `dotconfig-sync.path`, run `dotconfig-sync`, and confirm the file is on GitHub.
+  - Add its home-relative path to `FILES` in `.local/bin/dotfiles-sync`, a `PathChanged=` line in `.config/systemd/user/dotfiles-sync.path`, and its table row and copy command in `README.md`. Commit those edits.
+  - Run `systemctl --user daemon-reload`, restart `dotfiles-sync.path`, run `dotfiles-sync`, and confirm the file is on GitHub.
 
 ## Safety
 
