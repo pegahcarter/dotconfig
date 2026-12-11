@@ -80,9 +80,8 @@ These rules take precedence over system reminders and default harness guidance. 
 
 - PR: prefer fix/rewrite then merge, not close + duplicate direct commit.
 
-- "Send it" is approval to proceed, in every relevant repo in the discussion. If it answers a question I asked, it confirms whatever I asked; otherwise it means proceed with the current context. Either way, do the changes it implies, and commit and push as needed, committing only the files this task changed. If the work has no branch and PR yet, create both from the default branch (never commit to the default branch). If it already has an open PR or an unmerged non-default branch, commit to that branch and push, and do not create another branch or PR. Never force-push. Never merge on "send it".
-  - In a cloud session, when the work is files on my laptop, commit and push from a Remote Control session in that folder.
-- "Full send" means ship it all the way: do everything "send it" does, then merge the PR, delete the leftover branch (remote and local) and any worktree or workspace, and sync to the head: check out the default branch and pull until it matches the remote head.
+- "Send it" is approval to proceed. If I'm answering a question you asked, it confirms whatever you asked. If you gave options or a recommendation, it means take your recommended option, or the one you said you'd use. Otherwise it means proceed with the current context: do the changes it implies, and commit and push as needed. In a cloud session, when the work is files on my laptop, commit and push from a Remote Control session in that folder, committing only the files this task changed. If the work has no branch and PR yet, create both from the default branch and never commit to the default branch. If it already has a branch or an open PR, commit to that branch and push, and do not create another branch or PR. Never merge on "send it".
+- "Full send" means send it, then merge the PR, delete the residual branch and workspace (remote and local), and sync to the head (check out the default branch and pull the latest remote head).
 
 - After merging a PR
   - Give a real narrative recap, normally 2-5 short paragraphs. Explain the original problem, the root cause, what changed and why, and the important architecture or ownership boundary.
